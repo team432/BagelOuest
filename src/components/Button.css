@@ -1,0 +1,85 @@
+/* Button component - Elegant Vanilla Bean Blog style */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  min-height: var(--button-min-height);
+  padding: var(--spacing-md) var(--spacing-xl);
+  font-family: var(--font-body);
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  text-decoration: none;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Full width modifier */
+.button--full-width {
+  width: 100%;
+}
+
+/* Size variants */
+.button--normal {
+  min-height: var(--button-min-height);
+  font-size: var(--font-size-small);
+}
+
+.button--large {
+  min-height: 58px;
+  font-size: var(--font-size-body);
+  padding: var(--spacing-lg) var(--spacing-xl);
+}
+
+/* Primary variant - Dark elegant */
+.button--primary {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.button--primary:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+}
+
+.button--primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* Secondary variant - Muted gold */
+.button--secondary {
+  background-color: var(--color-secondary);
+  color: white;
+}
+
+.button--secondary:hover:not(:disabled) {
+  background-color: #B89A5E;
+}
+
+/* Outline variant - Elegant border */
+.button--outline {
+  background-color: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.button--outline:hover:not(:disabled) {
+  border-color: var(--color-text);
+  background-color: var(--color-primary-light);
+}
+
+/* Focus state for accessibility */
+.button:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 3px;
+}

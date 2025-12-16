@@ -1,0 +1,165 @@
+/* Welcome screen styles - Bagel de l'Ouest */
+
+.welcome-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: 600px;
+  margin: 0 auto;
+  width: 100%;
+  text-align: center;
+  padding: 0;
+}
+
+/* Hero banner with shop image */
+.welcome-hero-banner {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0 0 var(--border-radius-lg) var(--border-radius-lg);
+  box-shadow: var(--card-shadow);
+}
+
+.hero-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* Content section */
+.welcome-content {
+  padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-md);
+}
+
+.welcome-title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-title);
+  font-weight: 500;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-xs);
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+.welcome-tagline {
+  font-family: var(--font-script);
+  font-size: var(--font-size-xl);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-secondary);
+  margin-bottom: var(--spacing-md);
+}
+
+.welcome-subtitle {
+  font-family: var(--font-body);
+  font-size: var(--font-size-large);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  max-width: 450px;
+  margin: 0 auto;
+}
+
+/* Feature highlights */
+.welcome-features {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg) var(--spacing-lg);
+  flex-wrap: wrap;
+  background: var(--color-secondary-light);
+  margin: var(--spacing-md) var(--spacing-lg);
+  border-radius: var(--border-radius-lg);
+}
+
+.feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.feature-icon {
+  font-size: 32px;
+}
+
+.feature-text {
+  font-family: var(--font-body);
+  font-size: var(--font-size-small);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+/* Call to action */
+.welcome-action {
+  padding: var(--spacing-md) var(--spacing-lg) var(--spacing-lg);
+}
+
+/* Help section */
+.welcome-help {
+  padding: var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.help-text {
+  font-size: var(--font-size-body);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.welcome-help .phone-link {
+  font-size: var(--font-size-large);
+  font-weight: 600;
+  color: var(--color-primary);
+  display: block;
+  margin-bottom: var(--spacing-sm);
+}
+
+.welcome-help .phone-link:hover {
+  color: var(--color-primary-hover);
+}
+
+.phone-icon {
+  font-size: 20px;
+}
+
+.welcome-address {
+  font-size: var(--font-size-body);
+  color: var(--color-text-secondary);
+  margin-top: var(--spacing-sm);
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .welcome-content {
+    padding: var(--spacing-lg) var(--spacing-md) var(--spacing-sm);
+  }
+
+  .welcome-title {
+    font-size: var(--font-size-heading);
+  }
+
+  .welcome-tagline {
+    font-size: var(--font-size-large);
+  }
+
+  .welcome-features {
+    gap: var(--spacing-md);
+    margin: var(--spacing-sm) var(--spacing-md);
+    padding: var(--spacing-md);
+  }
+
+  .feature-icon {
+    font-size: 28px;
+  }
+
+  .welcome-action {
+    padding: var(--spacing-sm) var(--spacing-md) var(--spacing-md);
+  }
+
+  .welcome-help {
+    padding: var(--spacing-md);
+  }
+}

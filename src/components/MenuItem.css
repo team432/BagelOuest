@@ -1,0 +1,216 @@
+/* Menu item card - NEW DESIGN
+ * - Description at top
+ * - Large image in center
+ * - Add to Cart at bottom
+ */
+
+.menu-item {
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* Fill grid cell height */
+  background: var(--color-surface);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  transition: all var(--transition-normal);
+}
+
+.menu-item:hover {
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.menu-item--added {
+  background-color: var(--color-success-bg);
+  border-color: var(--color-success);
+}
+
+/* Header: Name, Description, Price */
+.menu-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  padding-bottom: var(--spacing-sm);
+}
+
+.menu-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.menu-item-name {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  font-weight: 500;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-xs);
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+
+.menu-item-description {
+  font-family: var(--font-script);
+  font-size: var(--font-size-body);
+  font-style: italic;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+
+.menu-item-price {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  font-weight: 500;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+/* Large Product Image - grows to fill available space */
+.menu-item-image-container {
+  position: relative;
+  width: 100%;
+  flex: 1; /* Grow to fill available space */
+  min-height: 200px; /* Minimum height */
+  background: var(--color-background);
+  overflow: hidden;
+}
+
+.menu-item-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.menu-item-image.loaded {
+  opacity: 1;
+}
+
+.menu-item:hover .menu-item-image.loaded {
+  transform: scale(1.02);
+}
+
+/* Placeholder/Fallback */
+.menu-item-image-placeholder,
+.menu-item-image-fallback {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-secondary-light) 0%, var(--color-primary-light) 100%);
+}
+
+.placeholder-emoji,
+.fallback-emoji {
+  font-size: 80px;
+  opacity: 0.6;
+}
+
+/* Options (for bagels) */
+.menu-item-options {
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--color-background);
+}
+
+.options-label {
+  font-family: var(--font-body);
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--color-text);
+  margin-bottom: var(--spacing-sm);
+}
+
+.options-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.option-item {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.option-radio {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.option-label {
+  display: inline-block;
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-body);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--border-radius);
+  transition: all var(--transition-fast);
+}
+
+.option-radio:checked + .option-label {
+  background: var(--color-secondary-light);
+  border-color: var(--color-secondary);
+  color: var(--color-text);
+}
+
+.option-radio:focus-visible + .option-label {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.option-item:hover .option-label {
+  border-color: var(--color-secondary);
+}
+
+/* Footer: Quantity + Add to Cart */
+.menu-item-footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  padding-top: var(--spacing-md);
+  background: var(--color-surface);
+}
+
+.menu-item-footer .quantity-selector {
+  justify-content: center;
+}
+
+/* ==========================================
+   RESPONSIVE: Mobile (single column)
+   ========================================== */
+@media (max-width: 767px) {
+  .menu-item-image-container {
+    aspect-ratio: 16 / 10;
+  }
+
+  .placeholder-emoji,
+  .fallback-emoji {
+    font-size: 64px;
+  }
+
+  .menu-item-header {
+    padding: var(--spacing-md);
+  }
+
+  .menu-item-name {
+    font-size: var(--font-size-large);
+  }
+
+  .menu-item-footer {
+    padding: var(--spacing-md);
+  }
+}

@@ -1,0 +1,67 @@
+/* Delivery form styles */
+
+.delivery-form {
+  padding-bottom: var(--spacing-xl);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* Required and optional indicators */
+.required {
+  color: var(--color-error);
+  font-weight: 600;
+}
+
+.optional {
+  color: var(--color-text-secondary);
+  font-weight: 400;
+  font-size: var(--font-size-small);
+}
+
+/* Error state for inputs */
+.form-input--error {
+  border-color: var(--color-error);
+}
+
+.form-input--error:focus {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+}
+
+/* Error message */
+.error-message {
+  color: var(--color-error);
+  font-size: var(--font-size-body);
+  font-weight: 500;
+  margin-top: var(--spacing-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.error-message::before {
+  content: "⚠";
+}
+
+/* Form actions */
+.form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+}
+
+/* Responsive */
+@media (min-width: 481px) {
+  .form-actions {
+    flex-direction: row;
+  }
+
+  .form-actions .button {
+    flex: 1;
+  }
+}

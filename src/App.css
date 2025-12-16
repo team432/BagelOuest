@@ -1,0 +1,314 @@
+/*
+ * Bagel de l'Ouest - Elegant Bakery Style
+ * Inspired by The Vanilla Bean Blog
+ * - Elegant serif fonts (Playfair Display)
+ * - Script fonts for accents (Cormorant Garamond italic)
+ * - Clean, minimal design
+ * - Soft, muted colors
+ * - Senior-friendly: Large fonts, high contrast, touch-friendly
+ */
+
+:root {
+  /* Fonts - Elegant bakery style */
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-script: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Colors - Clean, minimal palette */
+  --color-primary: #2C2C2C;              /* Near black for elegance */
+  --color-primary-hover: #1a1a1a;
+  --color-primary-light: #F5F5F5;
+  --color-secondary: #C9A86C;            /* Muted gold accent */
+  --color-secondary-light: #F8F4ED;
+  --color-accent: #D4A574;               /* Warm tan - bakery feel */
+  --color-background: #FFFFFF;           /* Clean white */
+  --color-surface: #FFFFFF;
+  --color-text: #2C2C2C;                 /* Dark gray text */
+  --color-text-secondary: #666666;       /* Medium gray */
+  --color-text-light: #999999;
+  --color-success: #5C8A5C;              /* Muted green */
+  --color-success-bg: #EEF5EE;
+  --color-border: #E5E5E5;               /* Light gray border */
+  --color-border-light: #F0F0F0;
+  --color-error: #C75050;
+
+  /* Typography - Large and elegant */
+  --font-size-small: 15px;
+  --font-size-body: 17px;
+  --font-size-large: 19px;
+  --font-size-xl: 22px;
+  --font-size-heading: 28px;
+  --font-size-title: 42px;
+  --font-size-display: 52px;
+  --line-height: 1.6;
+  --letter-spacing-wide: 0.15em;
+
+  /* Spacing */
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 40px;
+  --spacing-xxl: 60px;
+
+  /* Components */
+  --border-radius: 4px;
+  --border-radius-lg: 8px;
+  --button-min-height: 52px;
+  --input-min-height: 52px;
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --card-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 300ms ease;
+}
+
+/* Reset and base styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  font-weight: 400;
+  line-height: var(--line-height);
+  color: var(--color-text);
+  background-color: var(--color-background);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Focus styles for accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+/* Screen container */
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-lg);
+  max-width: 600px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Page header - Elegant style */
+.page-header {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.page-title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-heading);
+  font-weight: 500;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-sm);
+  letter-spacing: 0.02em;
+}
+
+.page-subtitle {
+  font-family: var(--font-script);
+  font-size: var(--font-size-large);
+  font-style: italic;
+  color: var(--color-text-secondary);
+  font-weight: 400;
+}
+
+/* Card component */
+.card {
+  background: var(--color-surface);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--card-shadow);
+  margin-bottom: var(--spacing-md);
+  border: 1px solid var(--color-border-light);
+}
+
+/* Form styles */
+.form-group {
+  margin-bottom: var(--spacing-lg);
+}
+
+.form-label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--color-text);
+  margin-bottom: var(--spacing-sm);
+}
+
+.form-input {
+  width: 100%;
+  min-height: var(--input-min-height);
+  padding: var(--spacing-md);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  transition: border-color var(--transition-fast);
+}
+
+.form-input:focus {
+  border-color: var(--color-secondary);
+  outline: none;
+}
+
+.form-input::placeholder {
+  color: var(--color-text-light);
+}
+
+textarea.form-input {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Helper text */
+.helper-text {
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+  margin-top: var(--spacing-xs);
+}
+
+/* Price display - Elegant gold */
+.price {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+
+.price-large {
+  font-size: var(--font-size-heading);
+}
+
+/* Divider - subtle line */
+.divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: var(--spacing-lg) 0;
+}
+
+/* Decorative line accent (like Vanilla Bean Blog) */
+.accent-line {
+  width: 60px;
+  height: 2px;
+  background: var(--color-accent);
+  margin: var(--spacing-md) auto;
+}
+
+/* Phone link */
+.phone-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  font-size: var(--font-size-body);
+  padding: var(--spacing-sm);
+  border-radius: var(--border-radius);
+  transition: color var(--transition-fast);
+}
+
+.phone-link:hover {
+  color: var(--color-text);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn var(--transition-normal) ease-out;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.scale-in {
+  animation: scaleIn var(--transition-normal) ease-out;
+}
+
+/* Success checkmark animation */
+@keyframes checkmark {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.checkmark-animate {
+  animation: checkmark 0.4s ease-out;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  :root {
+    --spacing-lg: 20px;
+    --spacing-xl: 32px;
+    --font-size-title: 32px;
+    --font-size-heading: 24px;
+  }
+
+  .screen {
+    padding: var(--spacing-md);
+  }
+
+  .page-title {
+    font-size: var(--font-size-xl);
+  }
+}
+
+/* Ensure buttons are always visible */
+.button-container {
+  padding: var(--spacing-lg) 0;
+  margin-top: auto;
+}
+
+/* Sticky bottom button area */
+.sticky-bottom {
+  position: sticky;
+  bottom: 0;
+  background: linear-gradient(to top, var(--color-background) 80%, transparent);
+  padding: var(--spacing-lg) 0;
+  margin-top: auto;
+}
